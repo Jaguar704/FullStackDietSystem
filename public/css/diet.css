@@ -1,0 +1,49 @@
+/* Diet & Nutrition-specific styles */
+.card {
+	border-radius: 1rem;
+	box-shadow: 0 2px 12px rgba(40,167,69,0.07);
+	border: none;
+}
+#food-search-result .card {
+	background: #e6f9ea;
+	border: 1px solid #b2f2c9;
+}
+#meals-list .meal-section {
+	margin-bottom: 1.5rem;
+}
+.meal-section h6 {
+	color: #28a745;
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+}
+.meal-food-list {
+	list-style: none;
+	padding-left: 0;
+	margin-bottom: 0.5rem;
+}
+.meal-food-list li {
+	background: #f8fff8;
+	border-radius: 0.5rem;
+	margin-bottom: 0.25rem;
+	padding: 0.5rem 1rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 1rem;
+}
+.meal-food-list .remove-food {
+	color: #dc3545;
+	cursor: pointer;
+	font-size: 1.1rem;
+	margin-left: 1rem;
+}
+#total-calories {
+	color: #218838;
+	font-weight: 600;
+	font-size: 1.2rem;
+}
+#macro-protein, #macro-carbs, #macro-fats {
+	color: #218838;
+	font-size: 1.2rem;
+	font-weight: 600;
+}

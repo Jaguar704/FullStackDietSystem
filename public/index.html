@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diet & Wellness System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+    }
+
+    header {
+      background: #2b6777;
+      padding: 20px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #2b6777;
+    }
+
+    .card p {
+      color: #444;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #2b6777;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+      <link rel="stylesheet" href="../static/bootstrap.min.css">
+      <link rel="stylesheet" href="../css/global.css">
+      <link rel="stylesheet" href="../css/wellness.css">
+      <link rel="stylesheet" href="../css/dashboard.css">
+      <script src="../jquery/headerLoader.js"></script>
+    <!--wow js-->
+    <link rel="stylesheet" href="assets/vendor/wow-js/css/animate.css" />
+    <!--owl carousel-->
+    <link rel="stylesheet" href="assets/vendor/owl-carousel/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="assets/vendor/owl-carousel/css/owl.theme.default.min.css">
+    <!--font awesome-->
+    <link rel="stylesheet" href="assets/vendor/font-awesome/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet">
+</head>
+<body>
+       <!--Header start-->
+       <div id="header"></div>
+       <!--Header End -->
+
+  <section class="hero">
+    <h2>Your Personal Health Companion</h2>
+    <p>Track your diet, workouts, body stats, and wellness habits all in one place.</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h3>BMI / TDEE Calculators</h3>
+      <p>Analyze your body stats, calculate daily calorie needs, and set health goals.</p>
+    </div>
+
+    <div class="card">
+      <h3>Workout & Calorie Track</h3>
+      <p>Log your exercises and track calories burned for daily progress.</p>
+    </div>
+
+    <div class="card">
+      <h3>Diet Plan & Food Calories</h3>
+      <p>Track your meals and calories to maintain a healthy eating pattern.</p>
+    </div>
+
+    <div class="card">
+      <h3>Body Measurements</h3>
+      <p>Record weight, body fat %, chest, waist, and other measurements over time.</p>
+    </div>
+
+    <div class="card">
+      <h3>Wellness Tracker</h3>
+      <p>Monitor sleep hours, daily steps, and water intake to improve well-being.</p>
+    </div>
+  </section>
+
+  <!-- footer-sec-stars -->
+  <div id="footer"></div>
+    <!-- footer-sec-ends -->
+
+</body>
+<script>
+  fetch("footer.html")
+  .then(response => response.text())
+  .then(data => {
+  document.getElementById("footer").innerHTML = data;
+  });
+  </script>
+</html>

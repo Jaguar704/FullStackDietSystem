@@ -1,0 +1,63 @@
+<header id="header" class="fixed-top d-flex align-items-center header-transparent">
+  <div class="container sub-top">
+    <div class="logo">
+      <a href="index.html"><img src="css/logo.png" width="300px" alt="" class="img-fluid"></a>
+    </div>
+
+    <nav id="navbar" class="navbar order-last order-lg-0">
+      <ul id="nav-links">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="body.html">Body Tracking</a></li>
+        <li><a class="nav-link" href="diet.html">Diet & Nutrition</a></li>
+        <li><a class="nav-link" href="workout.html">Workout</a></li>
+        <li><a class="nav-link" href="wellness.html">Wellness</a></li>
+        <li><a class="nav-link" href="calculators.html">Calculators</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li id="auth-links" style="display: flex; gap: 10px;"></li>
+
+      </ul>
+      <i class="bi bi-list mobile-nav-toggle"></i>
+    </nav>
+  </div>
+</header>
+
+<script>
+fetch("header.html")
+  .then(r => r.text())
+  .then(html => {
+    document.getElementById("header").innerHTML = html;
+
+    const authLinks = document.getElementById("auth-links");
+    // Read session created by `public/jquery/auth.js` which stores the current session
+    // under 'hds_currentUser' as a JSON string { id, username, email }.
+    let userEmail = null;
+    try {
+      const sessRaw = localStorage.getItem('hds_currentUser');
+      const sess = sessRaw ? JSON.parse(sessRaw) : null;
+      userEmail = sess && sess.email ? sess.email : null;
+    } catch (e) {
+      userEmail = null;
+    }
+
+    if (userEmail) {
+      authLinks.innerHTML = `
+        <li><a href="dashboard.html" class="signup-btn">Dashboard</a></li>
+        <li><a href="#" id="logoutBtn" class="reachus-btn">Logout</a></li>
+      `;
+    } else {
+      authLinks.innerHTML = `
+        <li><a href="login.html" class="signup-btn btn-sm">Login</a></li>
+        <li><a href="register.html" class="reachus-btn">Signup</a></li>
+      `;
+    }
+
+    document.addEventListener("click", e => {
+      if (e.target && e.target.id === "logoutBtn") {
+        e.preventDefault();
+        // Remove the stored session key
+        localStorage.removeItem('hds_currentUser');
+        window.location.href = "index.html";
+      }
+    });
+  });
+</script>

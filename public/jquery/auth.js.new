@@ -1,0 +1,107 @@
+// Lightweight client-side auth for the Health Diet System
+// Stores users in localStorage under key `hds_users` and current session under `hds_currentUser`.
+// Passwords are hashed with SHA-256 via Web Crypto before storing.
+
+(function(window){
+  // New behavior: use backend API if available at window.API_BASE (default http://localhost:3000/api)
+  const SESSION_KEY = 'hds_currentUser';
+  const API_BASE = window.API_BASE || 'http://localhost:3000/api';
+
+  function saveSession(session){
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  }
+
+  function getCurrentUser(){
+    try{
+      const raw = localStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){
+      return null;
+    }
+  }
+
+  function logoutUser(redirectTo){
+    localStorage.removeItem(SESSION_KEY);
+    if(redirectTo) location.href = redirectTo;
+  }
+
+  function ensureAuthenticated(redirectTo = 'login.html'){
+    const u = getCurrentUser();
+    if(!u){
+      const path = location.pathname.toLowerCase();
+      if(!path.endsWith('/' + redirectTo.toLowerCase())){
+        location.href = redirectTo;
+      }
+      return false;
+    }
+    return true;
+  }
+
+  async function registerUser({ username, email, password, gender, country, termsAccepted }){
+    if(!username || !email || !password || !gender || !country || !termsAccepted) {
+      throw new Error('Please fill in all required fields and accept terms.');
+    }
+    // call backend
+    try{
+      const res = await fetch(API_BASE + '/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password, gender, country, termsAccepted })
+      });
+      const data = await res.json();
+      if(!res.ok){
+        throw new Error(data && data.error ? data.error : 'Registration failed');
+      }
+      const session = { 
+        id: data.user.id, 
+        username: data.user.username, 
+        email: data.user.email,
+        gender: data.user.gender,
+        country: data.user.country 
+      };
+      saveSession(session);
+      return session;
+    }catch(err){
+      // Re-throw the error to be handled by the form
+      throw err;
+    }
+  }
+
+  async function loginUser({email, password}){
+    if(!email || !password) {
+      throw new Error('Please enter both email and password.');
+    }
+    try{
+      const res = await fetch(API_BASE + '/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if(!res.ok){
+        throw new Error(data && data.error ? data.error : 'Login failed');
+      }
+      const session = { 
+        id: data.user.id, 
+        username: data.user.username, 
+        email: data.user.email,
+        gender: data.user.gender,
+        country: data.user.country 
+      };
+      saveSession(session);
+      return session;
+    }catch(err){
+      throw err;
+    }
+  }
+
+  // Expose API
+  window.auth = {
+    registerUser,
+    loginUser,
+    getCurrentUser,
+    logoutUser,
+    ensureAuthenticated
+  };
+
+})(window);

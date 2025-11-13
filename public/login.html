@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Health Diet System</title>
+    <link rel="stylesheet" href="../static/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom shadow-sm">
+        <a class="navbar-brand text-success fw-bold" href="#">🍏 Health Diet</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title text-center text-success fw-bold mb-4">Login</h3>
+                        <div id="alert" class="alert d-none" role="alert"></div>
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" id="password" class="form-control" required>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input type="checkbox" class="form-check-input" id="remember">
+                                <label class="form-check-label" for="remember">Remember me</label>
+                              </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <button type="submit" class="btn btn-success">Login</button>
+                                <a href="register.html">Create an account</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+      
+    <script src="../static/jquery-3.7.1.min.js"></script>
+    <script src="../static/bootstrap.bundle.min.js"></script>
+    <script src="../jquery/dialog.js"></script>
+    <script src="../jquery/auth.js"></script>
+    <div id="header"></div>
+
+    <script src="js/auth.js"></script>
+    <script>
+    const form = document.getElementById('login-form');
+    const alertEl = document.getElementById('alert');
+    
+    function showAlert(msg, type='danger') {
+      alertEl.className = 'alert alert-' + type;
+      alertEl.textContent = msg;
+      alertEl.classList.remove('d-none');
+    }
+    
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      alertEl.classList.add('d-none');
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+    
+      try {
+        await window.auth.loginUser({ email, password });
+        window.location.href = 'index.html';
+      } catch (err) {
+        showAlert(err.message || 'Login failed');
+      }
+    });
+    </script>
+    
+
+        
+</body>
+</html>

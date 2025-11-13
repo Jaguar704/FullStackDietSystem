@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness - Health Diet System</title>
+    <link rel="stylesheet" href="../static/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/wellness.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="../jquery/headerLoader.js"></script>
+  <!--wow js-->
+  <link rel="stylesheet" href="assets/vendor/wow-js/css/animate.css" />
+  <!--owl carousel-->
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/css/owl.carousel.min.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/css/owl.theme.default.min.css">
+  <!--font awesome-->
+  <link rel="stylesheet" href="assets/vendor/font-awesome/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <!--Header start-->
+  <div id="header"></div>
+  <!--Header End -->
+
+    <div class="container py-4 fade-in rounded shadow-hover">
+        <h1 class="mb-4 text-success fw-bold section-title">Wellness</h1>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-3 shadow-hover rounded transition mb-3">
+                    <h5 class="fw-semibold">Water Intake</h5>
+                    <form id="water-form">
+                        <div class="mb-2">
+                            <label class="form-label">Water Drank Today (liters)</label>
+                            <input type="number" class="form-control" min="0" max="10" step="0.1" id="water-input">
+                        </div>
+                        <button type="submit" class="btn btn-success">Track</button>
+                    </form>
+                    <div class="mt-2" id="water-result"></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 shadow-hover rounded transition mb-3">
+                    <h5 class="fw-semibold">Sleep Tracking</h5>
+                    <form id="sleep-form">
+                        <div class="mb-2">
+                            <label class="form-label">Sleep Last Night (hours)</label>
+                            <input type="number" class="form-control" min="0" max="24" step="0.1" id="sleep-input">
+                        </div>
+                        <button type="submit" class="btn btn-success">Track</button>
+                    </form>
+                    <div class="mt-2" id="sleep-result"></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 shadow-hover rounded transition mb-3">
+                    <h5>Step Tracking</h5>
+                    <form id="steps-form">
+                        <div class="mb-2">
+                            <label class="form-label">Steps Today</label>
+                            <input type="number" class="form-control" min="0" max="100000" step="1" id="steps-input">
+                        </div>
+                        <button type="submit" class="btn btn-success">Track</button>
+                    </form>
+                    <div class="mt-2" id="steps-result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="alerts" class="mt-3"></div>
+    <!-- Save button removed; each Track button now saves its value individually -->
+       <!-- footer-sec-stars -->
+  <div id="footer"></div>
+  <!-- footer-sec-ends -->
+
+    <script src="../static/jquery-3.7.1.min.js"></script>
+    <script src="../static/bootstrap.bundle.min.js"></script>
+    <script src="../jquery/dialog.js"></script>
+    <script src="../jquery/auth.js"></script>
+    <script src="../jquery/api.js"></script>
+    <script src="../jquery/global.js"></script>
+    <script src="../jquery/wellness.js"></script>
+    
+</script>
+<script>
+fetch("footer.html")
+.then(response => response.text())
+.then(data => {
+document.getElementById("footer").innerHTML = data;
+});
+</script>
+</body>
+</html>

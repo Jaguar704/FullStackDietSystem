@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculators - Health Diet System</title>
+    <link rel="stylesheet" href="../static/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/calculators.css">
+    <script src="../jquery/headerLoader.js"></script>
+    <link rel="stylesheet" href="../css/dashboard.css">
+   <!--wow js-->
+  <link rel="stylesheet" href="assets/vendor/wow-js/css/animate.css" />
+  <!--owl carousel-->
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/css/owl.carousel.min.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/css/owl.theme.default.min.css">
+  <!--font awesome-->
+  <link rel="stylesheet" href="assets/vendor/font-awesome/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+    
+</head>
+<body>
+
+  <!--Header start-->
+  <div id="header"></div>
+  <!--Header End -->
+
+    <div class="container py-4 fade-in rounded shadow-hover">
+        <h1 class="mb-4 text-success fw-bold section-title">Health Calculators</h1>
+        <ul class="nav nav-tabs mb-3" id="calcTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="bmi-tab" data-bs-toggle="tab" data-bs-target="#bmi" type="button" role="tab">BMI</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="bmr-tab" data-bs-toggle="tab" data-bs-target="#bmr" type="button" role="tab">BMR & TDEE</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="macros-tab" data-bs-toggle="tab" data-bs-target="#macros" type="button" role="tab">Macros</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="bodyfat-tab" data-bs-toggle="tab" data-bs-target="#bodyfat" type="button" role="tab">Body Fat %</button>
+            </li>
+        </ul>
+    <div class="tab-content bg-white p-4 rounded shadow-hover transition" id="calcTabContent">
+            <!-- BMI Calculator -->
+            <div class="tab-pane fade show active" id="bmi" role="tabpanel">
+                <h4 class="text-success mb-3"><i class="bi bi-person-bounding-box"></i> BMI Calculator</h4>
+                <form id="bmi-form" class="row g-3 align-items-end">
+                    <div class="col-md-6 col-lg-3">
+                        <label for="bmi-height" class="form-label">Height (cm)</label>
+                        <input type="number" class="form-control" id="bmi-height" min="50" max="250" required>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <label for="bmi-weight" class="form-label">Weight (kg)</label>
+                        <input type="number" class="form-control" id="bmi-weight" min="10" max="300" required>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <button type="submit" class="btn btn-success w-100">Calculate BMI</button>
+                    </div>
+                </form>
+                <div class="mt-3" id="bmi-result"></div>
+            </div>
+            <!-- BMR & TDEE Calculator -->
+            <div class="tab-pane fade" id="bmr" role="tabpanel">
+                <h4 class="text-success mb-3"><i class="bi bi-fire"></i> BMR & TDEE Calculator</h4>
+                <form id="bmr-form" class="row g-3 align-items-end">
+                    <div class="col-md-4 col-lg-2">
+                        <label for="bmr-age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="bmr-age" min="10" max="100" required>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <label for="bmr-gender" class="form-label">Gender</label>
+                        <select class="form-select" id="bmr-gender" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <label for="bmr-weight" class="form-label">Weight (kg)</label>
+                        <input type="number" class="form-control" id="bmr-weight" min="10" max="300" required>
+                    </div>
+                    <div class="col-md-6 col-lg-2">
+                        <label for="bmr-height" class="form-label">Height (cm)</label>
+                        <input type="number" class="form-control" id="bmr-height" min="50" max="250" required>
+                    </div>
+                    <div class="col-md-6 col-lg-2">
+                        <label for="bmr-activity" class="form-label">Activity Level</label>
+                        <select class="form-select" id="bmr-activity" required>
+                            <option value="1.2">Sedentary</option>
+                            <option value="1.375">Lightly active</option>
+                            <option value="1.55">Moderately active</option>
+                            <option value="1.725">Very active</option>
+                            <option value="1.9">Extra active</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-lg-2">
+                        <button type="submit" class="btn btn-success w-100">Calculate</button>
+                    </div>
+                </form>
+                <div class="mt-3" id="bmr-result"></div>
+            </div>
+            <!-- Macros Calculator (enhanced) -->
+            <div class="tab-pane fade" id="macros" role="tabpanel">
+                <h4 class="text-success mb-3"><i class="bi bi-nut"></i> Macros Calculator</h4>
+                <form id="macros-form" class="row g-3 align-items-end">
+                    <div class="col-md-2">
+                        <label for="macros-age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="macros-age" min="10" max="100" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="macros-gender" class="form-label">Gender</label>
+                        <select class="form-select" id="macros-gender" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="macros-height" class="form-label">Height (cm)</label>
+                        <input type="number" class="form-control" id="macros-height" min="50" max="250" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="macros-weight" class="form-label">Weight (kg)</label>
+                        <input type="number" class="form-control" id="macros-weight" min="10" max="300" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="macros-activity" class="form-label">Activity Level</label>
+                        <select class="form-select" id="macros-activity" required>
+                            <option value="1.2">Sedentary</option>
+                            <option value="1.375">Lightly active</option>
+                            <option value="1.55">Moderately active</option>
+                            <option value="1.725">Very active</option>
+                            <option value="1.9">Extra active</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="macros-goal" class="form-label">Goal</label>
+                        <select class="form-select" id="macros-goal" required>
+                            <option value="maintain">Maintain Weight</option>
+                            <option value="mild_loss">Mild Weight Loss (0.25 kg/week)</option>
+                            <option value="loss">Weight Loss (0.5 kg/week)</option>
+                            <option value="mild_gain">Mild Gain (0.25 kg/week)</option>
+                            <option value="gain">Weight Gain (0.5 kg/week)</option>
+                            <option value="fast_gain">Fast Gain (1 kg/week)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="macros-bodyfat" class="form-label">Body Fat % (optional)</label>
+                        <input type="number" class="form-control" id="macros-bodyfat" min="2" max="60" step="0.1">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success w-100">Calculate</button>
+                    </div>
+                </form>
+                <div class="mt-3" id="macros-result"></div>
+            </div>
+            <!-- Body Fat Calculator (enhanced) -->
+            <div class="tab-pane fade" id="bodyfat" role="tabpanel">
+                <h4 class="text-success mb-3"><i class="bi bi-body-text"></i> Body Fat % Calculator</h4>
+                <form id="bodyfat-form" class="row g-3 align-items-end">
+                    <div class="col-md-2">
+                        <label for="bodyfat-gender" class="form-label">Gender</label>
+                        <select class="form-select" id="bodyfat-gender" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="bodyfat-age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="bodyfat-age" min="10" max="100" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="bodyfat-weight" class="form-label">Weight (kg)</label>
+                        <input type="number" class="form-control" id="bodyfat-weight" min="10" max="300" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="bodyfat-height" class="form-label">Height (cm)</label>
+                        <input type="number" class="form-control" id="bodyfat-height" min="50" max="250" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="bodyfat-waist" class="form-label">Waist (cm)</label>
+                        <input type="number" class="form-control" id="bodyfat-waist" min="40" max="200" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="bodyfat-neck" class="form-label">Neck (cm)</label>
+                        <input type="number" class="form-control" id="bodyfat-neck" min="20" max="60" required>
+                    </div>
+                    <div class="col-md-2" id="bodyfat-hip-group" style="display:none;">
+                        <label for="bodyfat-hip" class="form-label">Hip (cm)</label>
+                        <input type="number" class="form-control" id="bodyfat-hip" min="40" max="200">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success w-100">Calculate Body Fat %</button>
+                    </div>
+                </form>
+                <div class="mt-3" id="bodyfat-result"></div>
+            </div>
+        </div>
+
+    </div>
+  <!-- footer-sec-stars -->
+  <div id="footer"></div>
+  <!-- footer-sec-ends -->
+    <script src="../static/jquery-3.7.1.min.js"></script>
+    <script src="../static/bootstrap.bundle.min.js"></script>
+    <script src="../jquery/global.js"></script>
+    <script src="../jquery/calculators.js"></script>
+    <script>
+        fetch("footer.html")
+        .then(response => response.text())
+        .then(data => {
+        document.getElementById("footer").innerHTML = data;
+        });
+        </script>
+</body>
+</html>

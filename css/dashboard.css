@@ -1,0 +1,10 @@
+/* Dashboard-specific styles */
+#bmi-value, #tdee-value, #calories-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #28a745;
+}
+#steps-value, #water-value, #sleep-value, #workout-meals-value {
+    font-size: 1.2rem;
+    color: #155724;
+}

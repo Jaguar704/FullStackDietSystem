@@ -1,0 +1,386 @@
+/* Dashboard-specific styles */
+#bmi-value, #tdee-value, #calories-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #28a745;
+}
+#steps-value, #water-value, #sleep-value, #workout-meals-value {
+    font-size: 1.2rem;
+    color: #155724;
+}
+
+/*-------------------Header start--------------------------*/
+#header {
+    height: 90px;
+    z-index: 997;
+    transition: all 0.5s;
+    padding: 10px 0;
+  
+    display: flex;
+    align-items: center;
+    top: fixed;
+  }
+  
+  #header.header-transparent {
+    background: black;
+  }
+  
+  #header.header-scrolled {
+    top: 0;
+    background: rgba(5, 5, 5, 0.85);
+  }
+  
+  #header .logo h1 {
+    font-size: 28px;
+    margin: 0;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 3px;
+  }
+  
+  #header .logo h1 a,
+  #header .logo h1 a:hover {
+    color: #fff;
+    text-decoration: none;
+  }
+  
+  #header .logo img {
+    max-height: 100%;
+  }
+  
+  .container.sub-top {
+    display: flex;
+    align-items: center;
+  }
+  
+  /*-------------reachus button Menu---------*/
+  
+  .reachus-btn {
+    background-color: #ff2200;
+    border-radius: 15px;
+    margin: 0 0 0 20px;
+    box-shadow: 0px 3px 6px #00000012;
+    opacity: 1;
+    text-decoration: none;
+  }
+  
+  .signup-btn{
+    background: #5cac2fe6;
+    border-radius: 15px;
+    margin: 0 0 0 20px;
+    box-shadow: 0px 3px 6px #00000012;
+    opacity: 1;
+    text-decoration: none;
+  }
+  
+  /* ======================== booking page ========== */
+  
+  form.card.p-4.shadow {
+    margin-top: 60px !important;
+    margin-bottom: 50px !important;
+  }
+  
+  
+  @media (max-width: 992px) {
+    .reachus-btn {
+      margin: 0 15px 0 0;
+      padding: 8px 20px;
+      letter-spacing: 1px;
+    }
+  }
+  
+  /* ====================== Dashboard ===================  */
+  
+  .nav-link.active {
+    background-color: black !important;
+    color: white !important;
+  }
+  .profile-img {
+    width: 186px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+  }
+  
+  .container.mt-5.dash {
+    margin-top: 90px !important;
+    margin-bottom: 70px !important;
+  }
+  /* ============== end of dashboard ===================== */
+  
+  .mt-5 {
+    margin-top: 8rem !important;
+  }
+  
+  
+  /* ===== Header ends=========================== */
+  
+  
+  /*----------------------------Navigation Menu--------------------------*/
+  /**
+  * Desktop Navigation 
+  */
+  .navbar {
+    padding: 0;
+  }
+  
+  .navbar ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    align-items: center;
+  }
+  
+  .navbar li {
+    position: relative;
+  }
+  
+  .navbar a,
+  .navbar a:focus {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+    transition: 0.3s;
+  }
+  
+  .navbar a i,
+  .navbar a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+  }
+  
+  .navbar a:hover,
+  .navbar .active,
+  .navbar .active:focus,
+  .navbar li:hover>a {
+    color:#ffc900;
+  }
+  
+  .logo {
+    margin-right: auto;
+  }
+  
+  /* image section */
+  img.image {
+    width: 300px;
+  }
+  
+
+  
+  /*---------------------Hero Section start-----------------------*/
+  #hero {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(39, 37, 34, 0.8);
+    overflow: hidden;
+    padding: 0;
+    margin-bottom: 100px;
+  }
+  .hero-container img {
+    width: 100%;
+  }
+  
+  #hero .carousel-item {
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  #hero .carousel {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+  
+  /* heading session */
+  #hero h2 {
+    color: #ffffff;
+    margin-bottom: 30px;
+    font-size: 65px;
+    font-weight: 800;
+  }
+  
+  #hero p {
+    margin: 30px 0px;
+    color: #f6f6f6;
+    font-size: 20px;
+  }
+  
+  
+  #hero .btn-reach {
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 5px;
+    transition: 0.5s;
+    line-height: 1;
+    color: #fff;
+    background-color: #ffb03b;
+  }
+  
+  #hero .btn-reach-us {
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 5px;
+    transition: 0.5s;
+    line-height: 1;
+    margin: 0 10px;
+    color: #fff;
+    border: 1px solid #ffffff;
+  }
+  
+  #hero #hero .btn-reach-us:hover {
+    background: #ffb03b;
+    color: #fff;
+  }
+
+  
+  /*---------------------Hero Section end-----------------------*/
+
+  /* ----------home footer section Starts------------ */
+.footer {
+  background-color: #000000;
+  width: 100%;
+  height: auto;
+  padding: 60px 0 0 0;
+}
+
+.footer h2 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #FAFAFA;
+  margin-bottom: 20px;
+
+}
+
+.footer img {
+  margin-bottom: 20px;
+}
+
+.footer-aboutus-sec p {
+  color: #BDC2CB;
+  font-size: 14px;
+  font-weight: 200;
+}
+
+.footer-aboutus-sec,
+.footer-Links-sec,
+.footer-cu-sec {
+  margin-bottom: 30px;
+}
+
+.footer-Links-sec ul li {
+  list-style-type: none;
+  color: #ffffff;
+  font-size: 14px;
+  margin-bottom: 14px;
+  padding: 0;
+  font-weight: 200;
+}
+
+.footer-Links-sec ul {
+  padding: 0;
+}
+
+.footer hr {
+  color: #ffffff;
+}
+
+.footer-cu-sec address {
+  color: #ffffff;
+  margin-bottom: 16px;
+  line-height: 24px;
+  font-size: 14px;
+  font-weight: 200;
+}
+
+.footer-cu-sec p {
+  color: #BDC2CB;
+  margin-bottom: 23px;
+  font-weight: 200;
+}
+
+.footer-cu-sec-align,
+.footer-Links-sec-align {
+  display: flex;
+  justify-content: center;
+}
+
+
+
+.copy-rights {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.copy-rights p {
+  text-align: start !important;
+}
+
+.footer-bt-sec {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 0;
+  border-top: 1px solid #ffffff;
+}
+
+.footer-bt-sec p {
+  margin-bottom: 0;
+  text-align: end;
+  color: #ffffff;
+  font-weight: 200;
+}
+
+
+.footer a {
+  text-decoration: none;
+  position: relative;
+  color: #ffffff;
+  transition: 0.5s;
+}
+
+.footer a:hover {
+  text-decoration: none;
+  position: relative;
+  color: #fff;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+}
+
+.social-links a {
+  font-size: 21px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 50px;
+}
+
+
+/* ----------home footer section ends------------ */

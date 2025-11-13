@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout - Health Diet System</title>
+    <link rel="stylesheet" href="../static/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/workout.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom shadow-sm mb-4">
+        <a class="navbar-brand text-success fw-bold" href="#">🍏 Health Diet</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="body.html">Body Tracking</a></li>
+                <li class="nav-item"><a class="nav-link" href="diet.html">Diet & Nutrition</a></li>
+                <li class="nav-item"><a class="nav-link active" href="workout.html">Workout</a></li>
+                <li class="nav-item"><a class="nav-link" href="wellness.html">Wellness</a></li>
+
+                <li class="nav-item"><a class="nav-link" href="calculators.html">Calculators</a></li>
+                <li class="nav-item"><a class="nav-link profile-link" href="profile.html" title="Profile">👤</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container py-4 fade-in rounded shadow-hover">
+        <h1 class="mb-4 text-success fw-bold section-title">Workout</h1>
+        <!-- Workout Search -->
+        <div class="card mb-4 p-3 shadow-hover rounded transition">
+            <h5 class="mb-3 fw-semibold">Workout Search & Add</h5>
+            <form id="workout-search-form" class="row g-2 align-items-end">
+                <div class="col-md-6 col-lg-4">
+                    <label for="workout-search" class="form-label">Workout Name</label>
+                    <input type="text" class="form-control" id="workout-search" placeholder="e.g. Running, Push-ups, Yoga">
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <button type="submit" class="btn btn-success w-100">Search</button>
+                </div>
+            </form>
+            <div id="workout-search-result" class="mt-3"></div>
+        </div>
+    <!-- Workout Session -->
+        <div class="card mb-4 p-3 shadow-hover rounded transition">
+            <h5 class="mb-3 fw-semibold">Today's Workout Session</h5>
+            <div class="row g-3" id="sessions-list">
+                <!-- Sessions will be rendered here by JS -->
+            </div>
+            <div class="mt-3">
+                <b>Total Calories Burned Today:</b> <span id="total-burned">0</span> kcal
+            </div>
+        </div>
+        <!-- Calories Burned Summary -->
+        <div class="card p-3 shadow-hover rounded transition">
+            <h5 class="mb-3 fw-semibold">Workout Summary</h5>
+            <div class="row text-center">
+                <div class="col"><b>Total Workouts</b><br><span id="total-workouts">0</span></div>
+                <div class="col"><b>Most Calories Burned</b><br><span id="max-burned">0</span> kcal</div>
+            </div>
+        </div>
+    </div>
+    <div id="alerts" class="mt-3"></div>
+    <div class="text-center mt-4">
+        <button id="save-workout" class="btn btn-success">Save Workout</button>
+    </div>
+
+    <script src="../static/jquery-3.7.1.min.js"></script>
+    <script src="../static/bootstrap.bundle.min.js"></script>
+    <script src="../jquery/dialog.js"></script>
+    <script src="../jquery/auth.js"></script>
+    <script src="../jquery/api.js"></script>
+    <script src="../jquery/global.js"></script>
+    <script src="../jquery/workout.js"></script>
+</body>
+</html>

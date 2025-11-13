@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Health Diet System</title>
+    <link rel="stylesheet" href="../static/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom shadow-sm">
+        <a class="navbar-brand text-success fw-bold" href="#">🍏 Health Diet</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title text-center text-success fw-bold mb-4">Create Account</h3>
+                        <div id="alert" class="alert d-none" role="alert"></div>
+                        <form id="register-form">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Full name</label>
+                                <input type="text" id="username" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label d-block fw-semibold">Gender</label>
+                                <div class="form-check form-check-inline">
+                                  <input class="form-check-input" type="radio" name="gender" id="male" value="Male" required>
+                                  <label class="form-check-label" for="male">Male</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                  <input class="form-check-input" type="radio" name="gender" id="female" value="Female">
+                                  <label class="form-check-label" for="female">Female</label>
+                                </div>
+                              </div>
+                              <div class="mb-3">
+                                <label for="country" class="form-label fw-semibold">Country</label>
+                                <select class="form-select" id="country" name="country" required>
+                                  <option value="" selected disabled>-- Select Country --</option>
+                                  <option value="India">India</option>
+                                  <option value="China">China</option>
+                                  <option value="USA">USA</option>
+                                  <option value="Russia">Russia</option>
+                                </select>
+                              </div>
+                              
+                              
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" id="password" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirm" class="form-label">Confirm Password</label>
+                                <input type="password" id="confirm" class="form-control" required>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input type="checkbox" class="form-check-input" id="remember">
+                                <label class="form-check-label" for="remember">I Accepted the Terms and conditions</label>
+                              </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <button type="submit" class="btn btn-success">Register</button>
+                                <a href="login.html">Already have an account?</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/jquery-3.7.1.min.js"></script>
+    <script src="../static/bootstrap.bundle.min.js"></script>
+    <script src="../jquery/dialog.js"></script>
+    <script src="../jquery/auth.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+    const form = document.getElementById('register-form');
+    const alertEl = document.getElementById('alert');
+    
+    function showAlert(msg, type='danger') {
+      alertEl.className = 'alert alert-' + type;
+      alertEl.textContent = msg;
+      alertEl.classList.remove('d-none');
+    }
+    
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      alertEl.classList.add('d-none');
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+      const selectedGender = document.querySelector('input[name="gender"]:checked');
+      const country = document.getElementById('country').value;
+    
+      if (password !== confirm) {
+        showAlert('Passwords do not match');
+        return;
+      }
+
+      if (!selectedGender) {
+        showAlert('Please select a gender');
+        return;
+      }
+
+      if (!country) {
+        showAlert('Please select a country');
+        return;
+      }
+    
+      try {
+        await window.auth.registerUser({ 
+          username, 
+          email, 
+          password,
+          gender: selectedGender.value.toLowerCase(),
+          country
+        });
+        window.location.href = 'login.html';
+      } catch (err) {
+        showAlert(err.message || 'Registration failed');
+      }
+    });
+    </script>
+    
+</body>
+</html>

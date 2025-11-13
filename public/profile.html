@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Health Diet System</title>
+    <link rel="stylesheet" href="../static/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/settings.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom shadow-sm mb-4">
+        <a class="navbar-brand text-success fw-bold" href="#">🍏 Health Diet</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="body.html">Body Tracking</a></li>
+                <li class="nav-item"><a class="nav-link" href="diet.html">Diet & Nutrition</a></li>
+                <li class="nav-item"><a class="nav-link" href="workout.html">Workout</a></li>
+                <li class="nav-item"><a class="nav-link" href="wellness.html">Wellness</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculators.html">Calculators</a></li>
+                <li class="nav-item"><a class="nav-link profile-link active" href="profile.html" title="Profile">👤</a></li>
+            </ul>
+        </div>
+    </nav> -->
+
+    
+    <div class="container py-4 fade-in rounded shadow-hover">
+        <h1 class="mb-4 text-success fw-bold section-title">Profile</h1>
+        
+        <!-- Account Information -->
+        <div class="card p-4 shadow-hover rounded transition mb-4">
+            <h5 class="mb-3 fw-semibold">Account Information</h5>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label text-muted">Email</label>
+                    <div id="user-email" class="fw-semibold"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-muted">Username</label>
+                    <div id="user-name" class="fw-semibold"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="card p-4 shadow-hover rounded transition mb-4">
+            <h5 class="mb-3 fw-semibold">Personal Information</h5>
+            <form id="profile-form" class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control transition" placeholder="Your Name">
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <label class="form-label">Height (cm)</label>
+                    <input type="number" name="height" class="form-control transition" min="50" max="250">
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <label class="form-label">Weight (kg)</label>
+                    <input type="number" name="weight" class="form-control transition" min="10" max="300">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success me-2">Save Changes</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Account Actions -->
+        <div class="card p-4 shadow-hover rounded transition">
+            <h5 class="mb-3 fw-semibold">Account Actions</h5>
+            <div>
+                <button id="logout-btn" class="btn btn-danger">
+                    Logout
+                </button>
+            </div>
+            <div>
+                <button id="back-btn" class="btn btn-primary">
+                    Back
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="../static/jquery-3.7.1.min.js"></script>
+    <script src="../static/bootstrap.bundle.min.js"></script>
+    <script src="../jquery/auth.js"></script>
+    <script src="../jquery/api.js"></script>
+    <script src="../jquery/global.js"></script>
+    <script src="../jquery/dialog.js"></script>
+    <script>
+        $(function() {
+            // Ensure user is logged in
+            if (!window.auth.ensureAuthenticated()) return;
+
+            const user = window.auth.getCurrentUser();
+            if (user) {
+                $('#user-email').text(user.email);
+            }
+
+            // Fetch and display user name from users table
+            window.api.getUserProfile().then(profile => {
+                $('#user-name').text(profile.username);
+                $('input[name="name"]').val(profile.username);
+            });
+
+            // Fetch and display height/weight from body table
+            window.api.getBody().then(body => {
+                if (body) {
+                    if (body.height) $('input[name="height"]').val(body.height);
+                    if (body.weight) $('input[name="weight"]').val(body.weight);
+                }
+            });
+
+            // Save changes
+            $('#profile-form').on('submit', async function(e) {
+                e.preventDefault();
+                const name = $('input[name="name"]').val();
+                const height = $('input[name="height"]').val();
+                const weight = $('input[name="weight"]').val();
+
+                // Update name in users table
+                if (name) {
+                    await window.api.updateUserProfile(name);
+                    $('#user-name').text(name);
+                }
+
+                // Update height/weight in body table (only these fields)
+                await window.api.saveBody({
+                    height: height ? parseFloat(height) : undefined,
+                    weight: weight ? parseFloat(weight) : undefined
+                });
+
+                dialog.success('Profile updated successfully!');
+            });
+
+            // Handle logout
+            $('#logout-btn').on('click', function() {
+                window.auth.logoutUser('login.html');
+            });
+                // Handle logout
+                $('#back-btn').on('click', function() {
+                window.auth.logoutUser('index.html');
+            });
+        });
+    </script>
+</body>
+</html>
